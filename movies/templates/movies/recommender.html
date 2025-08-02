@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommender</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            color: #fff;
+            font-family: 'Montserrat', Arial, sans-serif;
+            min-height: 100vh;
+        }
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .recommender-card {
+            background: rgba(30, 30, 40, 0.98);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            padding: 2.5rem 2.5rem 2rem 2.5rem;
+            max-width: 480px;
+            width: 100%;
+        }
+        .recommender-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #e50914;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .form-label {
+            color: #bbb;
+            font-weight: 500;
+        }
+        .form-control {
+            background: #232323;
+            border: 1px solid #444;
+            color: #fff;
+        }
+        .form-control:focus {
+            background: #232323;
+            color: #fff;
+            border-color: #e50914;
+            box-shadow: 0 0 0 0.2rem rgba(229,9,20,.15);
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #e50914 0%, #b0060f 100%);
+            border: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #b0060f 0%, #e50914 100%);
+        }
+        .recommend-list {
+            margin-top: 2rem;
+        }
+        .recommend-list h4 {
+            color: #e50914;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .list-group-item {
+            background: transparent;
+            color: #fff;
+            border: none;
+            border-bottom: 1px solid #333;
+            font-size: 1.08rem;
+        }
+        .list-group-item:last-child {
+            border-bottom: none;
+        }
+        .footer {
+            text-align: center;
+            color: #aaa;
+            margin-top: 2rem;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="w-100 min-vh-100 d-flex flex-column align-items-center justify-content-start" style="padding-top: 40px; padding-bottom: 40px;">
+        <div class="recommender-title" style="margin-bottom: 2.5rem;">🎬 Movie Recommender</div>
+        <form method="post" autocomplete="off" style="width: 100%; max-width: 520px; margin-bottom: 2.5rem;">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="title" class="form-label">Enter a Movie Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="e.g. Inception" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Get Recommendations</button>
+        </form>
+        {% if recommendations %}
+            <div class="recommend-list w-100" style="max-width: 1300px;">
+                <h4>Recommended Movies</h4>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                    {% for rec in recommendations %}
+                        <div class="col">
+                            <div class="card bg-dark text-white shadow-lg h-100 d-flex flex-column align-items-center" style="border-radius: 18px; overflow: hidden;">
+                                {% if rec.poster %}
+                                    <img src="{{ rec.poster }}" alt="{{ rec.title }} poster" class="img-fluid" style="width: 100%; height: 320px; object-fit: cover;">
+                                {% else %}
+                                    <div style="width: 100%; height: 320px; background: #444; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 2.5rem;">?</div>
+                                {% endif %}
+                                <div class="card-body d-flex flex-column justify-content-center w-100" style="padding: 1.25rem;">
+                                    <h5 class="card-title mb-0 text-center" style="font-size: 1.15rem; font-weight: 700;">{{ rec.title }}</h5>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    <div class="footer">
+        &copy; {{ now|date:'Y' }} Movie Recommender. Powered by Django.
+    </div>
+</body>
+</html>
